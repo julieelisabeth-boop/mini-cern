@@ -3,7 +3,7 @@
 enum class ParticleType
 {
 Muon,
-Noise
+Pion
 };
 
 class Particle
@@ -17,7 +17,7 @@ double getPx() const;
 double getPy() const;
 double getPz() const;
 
-    // Rest mass, from the type: muon = 0.106, noise (pion) = 0.140
+    // Rest mass, from the type: muon = 0.106, pion = 0.140
     double calculateMass() const;
     // |p| = √(px² + py² + pz²) total momentum (length of the momentum vector)
     double calculateP() const;

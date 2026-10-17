@@ -12,12 +12,12 @@ TEST(ParticleTest, Getters) {
     EXPECT_DOUBLE_EQ(p.getPz(), 12.0);
 }
 
-// testing muon and noise mass
+// testing muon and pion mass
 TEST(ParticleTest, Mass) {
     Particle muon(ParticleType::Muon, -1, 0.0, 0.0, 1.0);
-    Particle noise(ParticleType::Noise, 1, 0.0, 0.0, 1.0);
+    Particle pion(ParticleType::Pion, 1, 0.0, 0.0, 1.0);
     EXPECT_NEAR(muon.calculateMass(), 0.106, 1e-9);
-    EXPECT_NEAR(noise.calculateMass(), 0.140, 1e-9);
+    EXPECT_NEAR(pion.calculateMass(), 0.140, 1e-9);
 }
 
 // 3^2 + 4^2 = 25, sqrt is 5

@@ -5,7 +5,7 @@ project(mini-cern LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_library(minicern src/Particle.cpp)    
+add_library(minicern src/Particle.cpp src/Event.cpp)    
 target_include_directories(minicern PUBLIC include)
 
 include(FetchContent)
@@ -22,3 +22,7 @@ target_link_libraries(test_particle PRIVATE minicern GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(test_particle)
+
+add_executable(test_event tests/test_event.cpp)
+target_link_libraries(test_event PRIVATE minicern GTest::gtest_main)
+gtest_discover_tests(test_event)

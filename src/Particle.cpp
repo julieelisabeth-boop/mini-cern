@@ -16,7 +16,7 @@ double Particle::getPz() const { return pz_; }
 double Particle::calculateMass() const {
     switch (type_) {
         case ParticleType::Muon:  return MUON_MASS;
-        case ParticleType::Noise: return PION_MASS;
+        case ParticleType::Pion:  return PION_MASS;
     }
     return 0.0;
 }
