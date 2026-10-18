@@ -5,8 +5,11 @@ project(mini-cern LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_library(minicern src/Particle.cpp src/Event.cpp src/Generator.cpp)    
+add_library(minicern src/Particle.cpp src/Event.cpp src/Generator.cpp src/CsvWriter.cpp src/MeasuredParticle.cpp src/MeasuredEvent.cpp src/Detector.cpp)    
 target_include_directories(minicern PUBLIC include)
+
+add_executable(generate apps/generate.cpp)
+target_link_libraries(generate PRIVATE minicern)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -29,3 +32,19 @@ gtest_discover_tests(test_event)
 add_executable(test_generator tests/test_generator.cpp)
 target_link_libraries(test_generator PRIVATE minicern GTest::gtest_main)
 gtest_discover_tests(test_generator)
+
+add_executable(test_csvwriter tests/test_csvwriter.cpp)
+target_link_libraries(test_csvwriter PRIVATE minicern GTest::gtest_main)
+gtest_discover_tests(test_csvwriter)
+
+add_executable(test_measureparticle tests/test_measureparticle.cpp)
+target_link_libraries(test_measureparticle PRIVATE minicern GTest::gtest_main)
+gtest_discover_tests(test_measureparticle)
+
+add_executable(test_measuredevent tests/test_measuredevent.cpp)
+target_link_libraries(test_measuredevent PRIVATE minicern GTest::gtest_main)
+gtest_discover_tests(test_measuredevent)
+
+add_executable(test_detector tests/test_detector.cpp)
+target_link_libraries(test_detector PRIVATE minicern GTest::gtest_main)
+gtest_discover_tests(test_detector)
