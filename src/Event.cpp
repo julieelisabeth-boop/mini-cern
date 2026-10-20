@@ -10,3 +10,11 @@ void Event::addParticle(const Particle& particle) {
 int Event::getNumber() const { return number_; }
 EventType Event::getEventType() const { return type_; }
 const std::vector<Particle>& Event::getParticles() const { return particles_; }
+
+std::string eventTypeToString(EventType type) {
+    switch (type) {
+        case EventType::ZDecay:     return "ZDecay";
+        case EventType::Background: return "Background";
+    }
+    return "Unknown";
+}

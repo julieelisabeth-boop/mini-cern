@@ -2,15 +2,7 @@
 
 #include <stdexcept>
 
-// Turns the enums into readable text for the file
-std::string eventTypeToString(EventType type) {
-    switch (type) {
-        case EventType::ZDecay:     return "ZDecay";
-        case EventType::Background: return "Background";
-    }
-    return "Unknown";
-}
-
+// Turns the particle type into readable text for the file
 std::string particleTypeToString(ParticleType type) {
     switch (type) {
         case ParticleType::Muon: return "Muon";
@@ -36,4 +28,4 @@ void CsvWriter::writeEvent(const Event& event) {
               << p.getPy() << ','
               << p.getPz() << '\n';
     }
-}
+}
