@@ -36,3 +36,17 @@ double MeasuredParticle::calculateEnergyAsMuon() const {
     double p = calculateP();
     return std::sqrt(p * p + MUON_MASS * MUON_MASS);
 }
+
+double calculateInvariantMass(const MeasuredParticle& a, const MeasuredParticle& b) {
+    // total energy of the pair: unlike momentum, energy has no direction, so nothing cancels
+    double energy = a.calculateEnergyAsMuon() + b.calculateEnergyAsMuon();
+
+    // total momentum, added direction by direction, so muons flying apart cancel out
+    double px = a.getPx() + b.getPx();
+    double py = a.getPy() + b.getPy();
+    double pz = a.getPz() + b.getPz();
+
+    // Energy and momentum are never lost when a particle decays, so by combining the energy and direction
+    // of its products we can work out how heavy the original particle was
+    return std::sqrt(energy * energy - (px * px + py * py + pz * pz));
+}

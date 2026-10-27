@@ -35,3 +35,18 @@ TEST(MeasuredParticleTest, EnergyAsMuonAtRest) {
     MeasuredParticle p(-1, 0.0, 0.0, 0.0, Layer::MuonChambers);
     EXPECT_NEAR(p.calculateEnergyAsMuon(), 0.106, 1e-9);
 }
+
+// two muons flying in opposite directions with 45.6 each must give the Z mass
+TEST(MeasuredParticleTest, InvariantMassOfZPair) {
+    MeasuredParticle mu1(-1, 45.6, 0.0, 0.0, Layer::MuonChambers);
+    MeasuredParticle mu2(1, -45.6, 0.0, 0.0, Layer::MuonChambers);
+    EXPECT_NEAR(calculateInvariantMass(mu1, mu2), 91.2, 0.01);
+}
+
+// muons of 20 and 30 GeV at 90 degrees
+// E = 50, p² = 20² + 30² = 1300, so m = √(2500 − 1300) ≈ 34.6
+TEST(MeasuredParticleTest, InvariantMassAtAnAngle) {
+    MeasuredParticle mu1(-1, 20.0, 0.0, 0.0, Layer::MuonChambers);
+    MeasuredParticle mu2(1, 0.0, 30.0, 0.0, Layer::MuonChambers);
+    EXPECT_NEAR(calculateInvariantMass(mu1, mu2), 34.6, 0.1);
+}

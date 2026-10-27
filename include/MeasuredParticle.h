@@ -44,3 +44,8 @@ private:
     double pz_;
     Layer deepestLayer_;
 };
+
+    // Invariant mass of two particles together: the mass of whatever they decayed from.
+    // Energies are added as numbers, momenta as arrows (so opposite momenta cancel).
+    // Subtracting the pair's motion (p²) from its energy (E²) leaves the mass: m = √(E² − p²)
+    double calculateInvariantMass(const MeasuredParticle& a, const MeasuredParticle& b);
