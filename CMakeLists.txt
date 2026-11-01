@@ -11,6 +11,9 @@ target_include_directories(minicern PUBLIC include)
 add_executable(generate apps/generate.cpp)
 target_link_libraries(generate PRIVATE minicern)
 
+add_executable(analyze apps/analyze.cpp)
+target_link_libraries(analyze PRIVATE minicern)
+
 include(FetchContent)
 FetchContent_Declare(
     googletest
