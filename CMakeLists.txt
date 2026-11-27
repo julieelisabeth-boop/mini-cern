@@ -14,6 +14,9 @@ target_link_libraries(generate PRIVATE minicern)
 add_executable(analyze apps/analyze.cpp)
 target_link_libraries(analyze PRIVATE minicern)
 
+add_executable(hdc_scores apps/hdc_scores.cpp)
+target_link_libraries(hdc_scores PRIVATE minicern)
+
 include(FetchContent)
 FetchContent_Declare(
     googletest
