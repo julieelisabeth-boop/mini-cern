@@ -5,7 +5,7 @@ project(mini-cern LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_library(minicern src/Particle.cpp src/Event.cpp src/Generator.cpp src/CsvWriter.cpp src/MeasuredParticle.cpp src/MeasuredEvent.cpp src/Detector.cpp src/MeasuredCsvWriter.cpp src/Histogram.cpp src/MeasuredCsvReader.cpp src/EventFeatures.cpp) 
+add_library(minicern src/Particle.cpp src/Event.cpp src/Generator.cpp src/CsvWriter.cpp src/MeasuredParticle.cpp src/MeasuredEvent.cpp src/Detector.cpp src/MeasuredCsvWriter.cpp src/Histogram.cpp src/MeasuredCsvReader.cpp src/EventFeatures.cpp src/HdcEncoder.cpp) 
 target_include_directories(minicern PUBLIC include)
 
 add_executable(generate apps/generate.cpp)
@@ -67,3 +67,7 @@ gtest_discover_tests(test_measuredcsvreader)
 add_executable(test_eventfeatures tests/test_eventfeatures.cpp)
 target_link_libraries(test_eventfeatures PRIVATE minicern GTest::gtest_main)
 gtest_discover_tests(test_eventfeatures)
+
+add_executable(test_hdcencoder tests/test_hdcencoder.cpp)
+target_link_libraries(test_hdcencoder PRIVATE minicern GTest::gtest_main)
+gtest_discover_tests(test_hdcencoder)
